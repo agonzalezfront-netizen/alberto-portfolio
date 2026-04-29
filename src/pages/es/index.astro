@@ -1,12 +1,15 @@
 ---
 // src/pages/es/index.astro
+import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Hero from "../../components/Hero.astro";
 import Section from "../../components/Section.astro";
 import LangToggle from "../../components/LangToggle.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
 import { getString } from "../../i18n/ui";
 
 const locale = "es" as const;
+const projects = (await getCollection("projects")).sort((a, b) => a.data.weight - b.data.weight);
 ---
 <BaseLayout
   locale={locale}
@@ -24,6 +27,11 @@ const locale = "es" as const;
     <p>{getString(locale, "about.p1")}</p>
     <p>{getString(locale, "about.p2")}</p>
   </Section>
+  <Section id="building-now" heading={getString(locale, "section.building_now")}>
+    <div class="grid">
+      {projects.map((p) => <ProjectCard project={p} locale={locale} />)}
+    </div>
+  </Section>
 </BaseLayout>
 
 <style>
@@ -39,5 +47,10 @@ const locale = "es" as const;
     font-family: var(--font-serif);
     font-size: var(--fs-lg);
     color: var(--text-primary);
+  }
+  .grid {
+    display: grid;
+    gap: var(--sp-6);
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   }
 </style>
