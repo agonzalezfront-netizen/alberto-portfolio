@@ -1,0 +1,73 @@
+---
+// src/layouts/BaseLayout.astro
+import "../styles/tokens.css";
+import { getString, type Locale } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+}
+const { locale, title, description } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og.png" />
+
+    <!-- Lang detection bootstrap (runs before paint to redirect if needed) -->
+    <script is:inline>
+      (function () {
+        try {
+          var stored = window.localStorage.getItem("locale");
+          var lang = (window.navigator.language || "en").toLowerCase();
+          var ref = document.referrer || "";
+
+          var enPatterns = [/linkedin\.com\/in\//i, /\.io(\/|$)/i, /github\.io/i, /wellfound\./i, /weworkremotely\./i];
+          var esPatterns = [/\.cl(\/|$)/i, /laborum\./i, /computrabajo\./i, /getonbrd\.com/i];
+
+          var detected;
+          if (stored === "en" || stored === "es") {
+            detected = stored;
+          } else if (ref && enPatterns.some(function (p) { return p.test(ref); })) {
+            detected = "en";
+          } else if (ref && esPatterns.some(function (p) { return p.test(ref); })) {
+            detected = "es";
+          } else if (lang.indexOf("es") === 0) {
+            detected = "es";
+          } else {
+            detected = "en";
+          }
+
+          // Only redirect from /index.astro root entry — pages already under /es or /en are fine.
+          var path = window.location.pathname;
+          if (path === "/" || path === "/index.html") {
+            var target = "/" + detected + "/";
+            window.location.replace(target);
+          }
+        } catch (e) {
+          window.location.replace("/en/");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
