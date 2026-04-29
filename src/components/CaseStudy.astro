@@ -1,0 +1,111 @@
+---
+// src/components/CaseStudy.astro
+import type { Locale } from "../i18n/ui";
+import { getString } from "../i18n/ui";
+import Block from "./Block.astro";
+
+interface CaseData {
+  client: string;
+  title: { en: string; es: string };
+  role: { en: string; es: string };
+  year_range: string;
+  tags: string[];
+  cover: string;
+  behance_url?: string;
+  blocks: Array<{
+    image: string;
+    caption?: { en: string; es: string };
+    narrative: { en: string; es: string };
+  }>;
+  what_i_did: { en: string[]; es: string[] };
+  outcome: { en: string; es: string };
+}
+
+interface Props { locale: Locale; case_data: CaseData; }
+const { locale, case_data } = Astro.props;
+const c = case_data;
+---
+<article class="case-study">
+  <header class="case-header">
+    <img class="cover" src={c.cover} alt={c.title[locale]} />
+    <div class="meta">
+      <h1>{c.client} · {c.title[locale]}</h1>
+      <p class="line">
+        <span>{getString(locale, "case.role_label")}: {c.role[locale]}</span>
+        <span class="dot">·</span>
+        <span>{c.year_range}</span>
+      </p>
+      <ul class="tags">{c.tags.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </header>
+
+  <div class="blocks">
+    {c.blocks.map((b, i) => (
+      <Block
+        locale={locale}
+        image={b.image}
+        caption={b.caption}
+        narrative={b.narrative}
+        reverse={i % 2 === 1}
+      />
+    ))}
+  </div>
+
+  <section class="summary">
+    <div class="what">
+      <h3>{getString(locale, "case.what_i_did")}</h3>
+      <ul>
+        {c.what_i_did[locale].map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <div class="outcome">
+      <h3>{getString(locale, "case.outcome")}</h3>
+      <p>{c.outcome[locale]}</p>
+    </div>
+  </section>
+
+  {c.behance_url && (
+    <p class="behance"><a href={c.behance_url} target="_blank" rel="noopener">{getString(locale, "case.behance_link")}</a></p>
+  )}
+</article>
+
+<style>
+  .case-study { max-width: var(--container-max); margin: 0 auto; padding: var(--sp-12) var(--sp-6); }
+  .case-header { margin-bottom: var(--sp-12); }
+  .cover {
+    border-radius: var(--r-lg);
+    margin-bottom: var(--sp-8);
+    width: 100%;
+    aspect-ratio: 16 / 8;
+    object-fit: cover;
+  }
+  .meta h1 { font-size: var(--fs-3xl); margin-bottom: var(--sp-3); }
+  .line { color: var(--text-muted); font-size: var(--fs-sm); display: flex; gap: var(--sp-2); align-items: center; }
+  .line .dot { opacity: 0.5; }
+  .tags { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .tags li {
+    font-size: var(--fs-xs);
+    font-family: var(--font-mono);
+    color: var(--accent-amber);
+    border: 1px solid var(--accent-amber);
+    padding: 2px 8px;
+    border-radius: var(--r-sm);
+  }
+  .summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-8);
+    padding: var(--sp-8);
+    background: var(--bg-surface);
+    border-radius: var(--r-lg);
+    margin-top: var(--sp-12);
+  }
+  .summary h3 { color: var(--accent-amber); font-size: var(--fs-lg); }
+  .summary ul { padding-left: var(--sp-4); }
+  .summary li { margin-bottom: var(--sp-2); color: var(--text-secondary); }
+  .behance { margin-top: var(--sp-8); text-align: center; font-size: var(--fs-lg); }
+
+  @media (max-width: 720px) {
+    .summary { grid-template-columns: 1fr; }
+  }
+</style>
