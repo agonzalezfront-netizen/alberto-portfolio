@@ -1,0 +1,98 @@
+/* src/styles/tokens.css — Cortex Coffee theme */
+:root {
+  /* Backgrounds */
+  --bg-base: #1a1410;
+  --bg-surface: #2a1f15;
+  --bg-elevated: #3a2b1f;
+
+  /* Borders */
+  --border-subtle: #3a2b1f;
+  --border-strong: #4a3b2f;
+
+  /* Text */
+  --text-primary: #f5e6d3;
+  --text-secondary: #e8d5b7;
+  --text-muted: #a89878;
+
+  /* Accents */
+  --accent-amber: #d4a574;
+  --accent-amber-bright: #e8b87f;
+  --accent-coral: #d97757;
+  --accent-sage: #87a878;
+
+  /* Tags / chips */
+  --chip-bg: #2a1f15;
+  --chip-border: #d4a574;
+  --chip-text: #d4a574;
+
+  /* Spacing scale (4 base) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-24: 96px;
+
+  /* Radii */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 16px;
+
+  /* Type scale */
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-2xl: 28px;
+  --fs-3xl: 38px;
+  --fs-4xl: 52px;
+
+  /* Fonts */
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Layout */
+  --container-max: 1100px;
+
+  /* Motion */
+  --t-fast: 120ms;
+  --t-base: 200ms;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent-amber);
+  text-decoration: none;
+  transition: color var(--t-fast);
+}
+a:hover { color: var(--accent-amber-bright); }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--sp-4) 0;
+}
+
+p { margin: 0 0 var(--sp-4) 0; }
+
+img { max-width: 100%; display: block; height: auto; }
