@@ -1,0 +1,76 @@
+---
+// src/components/ProjectCard.astro
+import type { Locale } from "../i18n/ui";
+
+interface Project {
+  data: {
+    title: { en: string; es: string };
+    summary: { en: string; es: string };
+    tags: string[];
+    cover: string;
+    link: string;
+    repo?: string;
+    year: string;
+    role: { en: string; es: string };
+  };
+  slug: string;
+}
+
+interface Props { project: Project; locale: Locale; }
+const { project, locale } = Astro.props;
+const { title, summary, tags, cover, link, repo, year, role } = project.data;
+---
+<article class="project-card">
+  <a href={link} target="_blank" rel="noopener" class="cover-link">
+    <img src={cover} alt={title[locale]} loading="lazy" />
+  </a>
+  <div class="body">
+    <header class="card-header">
+      <h3>{title[locale]}</h3>
+      <span class="year">{year}</span>
+    </header>
+    <p class="role">{role[locale]}</p>
+    <p class="summary">{summary[locale]}</p>
+    <ul class="tags">
+      {tags.map((t) => <li>{t}</li>)}
+    </ul>
+    <div class="actions">
+      <a href={link} target="_blank" rel="noopener">↗ {link.replace(/^https?:\/\//, "")}</a>
+      {repo && <a href={repo} target="_blank" rel="noopener" class="secondary">repo</a>}
+    </div>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    transition: border-color var(--t-base);
+  }
+  .project-card:hover { border-color: var(--accent-amber); }
+  .cover-link { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-elevated); }
+  .cover-link img { width: 100%; height: 100%; object-fit: cover; }
+  .body { padding: var(--sp-6); }
+  .card-header { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-4); }
+  .card-header h3 {
+    font-size: var(--fs-xl);
+    margin: 0 0 var(--sp-2);
+  }
+  .year { color: var(--text-muted); font-family: var(--font-mono); font-size: var(--fs-sm); }
+  .role { color: var(--text-muted); font-size: var(--fs-sm); margin: 0 0 var(--sp-3); }
+  .summary { color: var(--text-secondary); margin: 0 0 var(--sp-4); }
+  .tags { list-style: none; padding: 0; margin: 0 0 var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .tags li {
+    font-size: var(--fs-xs);
+    font-family: var(--font-mono);
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    padding: 2px 8px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--chip-border);
+  }
+  .actions { display: flex; gap: var(--sp-4); font-size: var(--fs-sm); }
+  .actions a.secondary { color: var(--text-muted); }
+</style>
