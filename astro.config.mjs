@@ -2,9 +2,11 @@
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 
+import sitemap from "@astrojs/sitemap";
+
 export default defineConfig({
   site: "https://alberto.local",
-  integrations: [mdx()],
+  integrations: [mdx(), sitemap()],
   i18n: {
     defaultLocale: "es",
     locales: ["es", "en"],
