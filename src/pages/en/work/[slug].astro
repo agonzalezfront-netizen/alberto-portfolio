@@ -1,0 +1,39 @@
+---
+// src/pages/en/work/[slug].astro
+import { getCollection } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import LangToggle from "../../../components/LangToggle.astro";
+import CaseStudy from "../../../components/CaseStudy.astro";
+
+const locale = "en" as const;
+
+export async function getStaticPaths() {
+  const cases = await getCollection("work");
+  return cases.map((c) => ({ params: { slug: c.data.slug }, props: { case_data: c.data } }));
+}
+
+const { case_data } = Astro.props;
+const title = `${case_data.client} · ${case_data.title.en} — Alberto González`;
+const description = case_data.summary.en;
+---
+<BaseLayout locale={locale} title={title} description={description}>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back" href="/en/#selected-work">← Back</a>
+      <LangToggle current={locale} />
+    </div>
+  </header>
+  <CaseStudy locale={locale} case_data={case_data} />
+</BaseLayout>
+
+<style>
+  .topbar { padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid var(--border-subtle); }
+  .topbar-inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .back { color: var(--text-secondary); font-size: var(--fs-sm); }
+</style>
