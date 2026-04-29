@@ -1,0 +1,53 @@
+---
+// src/components/LangToggle.astro
+import type { Locale } from "../i18n/ui";
+
+interface Props { current: Locale; }
+const { current } = Astro.props;
+
+// Compute the equivalent path on the other locale.
+const path = Astro.url.pathname;
+const otherLocale: Locale = current === "en" ? "es" : "en";
+const otherPath = path.replace(/^\/(en|es)/, `/${otherLocale}`);
+---
+<div class="lang-toggle">
+  <a
+    class:list={["btn", current === "es" && "active"]}
+    href={path.replace(/^\/(en|es)/, "/es")}
+    data-locale="es"
+  >ES</a>
+  <span class="sep">|</span>
+  <a
+    class:list={["btn", current === "en" && "active"]}
+    href={path.replace(/^\/(en|es)/, "/en")}
+    data-locale="en"
+  >EN</a>
+</div>
+
+<script is:inline>
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "A" && t.hasAttribute("data-locale")) {
+      try { window.localStorage.setItem("locale", t.getAttribute("data-locale")); } catch (_) {}
+    }
+  });
+</script>
+
+<style>
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-sm);
+    font-family: var(--font-mono);
+  }
+  .btn {
+    color: var(--text-muted);
+    padding: 2px 4px;
+    border-radius: var(--r-sm);
+  }
+  .btn.active {
+    color: var(--accent-amber);
+  }
+  .sep { color: var(--border-strong); }
+</style>

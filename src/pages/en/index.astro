@@ -1,0 +1,43 @@
+---
+// src/pages/en/index.astro
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Section from "../../components/Section.astro";
+import LangToggle from "../../components/LangToggle.astro";
+import { getString } from "../../i18n/ui";
+
+const locale = "en" as const;
+---
+<BaseLayout
+  locale={locale}
+  title="Alberto González — AI Engineer & Senior Product Designer"
+  description="AI Engineer building agentic systems. 8+ years of product design in fintech, retail, and aviation. Founder of Pulsed."
+>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="topbar-name">Alberto González</span>
+      <LangToggle current={locale} />
+    </div>
+  </header>
+  <Hero locale={locale} />
+  <Section id="about" heading={getString(locale, "about.heading")}>
+    <p>{getString(locale, "about.p1")}</p>
+    <p>{getString(locale, "about.p2")}</p>
+  </Section>
+</BaseLayout>
+
+<style>
+  .topbar { padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid var(--border-subtle); }
+  .topbar-inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar-name {
+    font-family: var(--font-serif);
+    font-size: var(--fs-lg);
+    color: var(--text-primary);
+  }
+</style>

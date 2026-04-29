@@ -1,0 +1,28 @@
+---
+// src/components/Section.astro
+interface Props { id?: string; heading?: string; intro?: string; }
+const { id, heading, intro } = Astro.props;
+---
+<section id={id} class="section">
+  <div class="section-inner">
+    {heading && <h2 class="section-heading">{heading}</h2>}
+    {intro && <p class="section-intro">{intro}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section { padding: var(--sp-16) var(--sp-6); }
+  .section-inner { max-width: var(--container-max); margin: 0 auto; }
+  .section-heading {
+    font-size: var(--fs-2xl);
+    margin-bottom: var(--sp-4);
+    color: var(--accent-amber);
+  }
+  .section-intro {
+    font-size: var(--fs-lg);
+    color: var(--text-secondary);
+    max-width: 720px;
+    margin-bottom: var(--sp-8);
+  }
+</style>
