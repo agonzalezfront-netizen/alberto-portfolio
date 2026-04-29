@@ -32,6 +32,25 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.weight 
       {projects.map((p) => <ProjectCard project={p} locale={locale} />)}
     </div>
   </Section>
+  <Section
+    id="selected-work"
+    heading={getString(locale, "section.selected_work")}
+    intro={getString(locale, "section.selected_work_intro")}
+  >
+    <ul class="work-list">
+      {(await getCollection("work")).sort((a, b) => a.data.weight - b.data.weight).map((w) => (
+        <li class="work-item">
+          <a href={`/${locale}/work/${w.data.slug}/`}>
+            <img src={w.data.cover} alt={w.data.title[locale]} loading="lazy" />
+            <div class="work-meta">
+              <h3>{w.data.client} · {w.data.title[locale]}</h3>
+              <p>{w.data.role[locale]} · {w.data.year_range}</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Section>
 </BaseLayout>
 
 <style>
@@ -53,4 +72,25 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.weight 
     gap: var(--sp-6);
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   }
+  .work-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--sp-6);
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  }
+  .work-item a {
+    display: block;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    transition: border-color var(--t-base);
+    color: inherit;
+  }
+  .work-item a:hover { border-color: var(--accent-amber); }
+  .work-item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--bg-elevated); }
+  .work-meta { padding: var(--sp-4); }
+  .work-meta h3 { font-size: var(--fs-lg); margin: 0 0 var(--sp-1); }
+  .work-meta p { color: var(--text-muted); font-size: var(--fs-sm); margin: 0; }
 </style>
