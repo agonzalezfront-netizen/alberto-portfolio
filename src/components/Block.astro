@@ -1,0 +1,53 @@
+---
+// src/components/Block.astro
+import type { Locale } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+  image: string;
+  caption?: { en: string; es: string };
+  narrative: { en: string; es: string };
+  reverse?: boolean;
+}
+const { locale, image, caption, narrative, reverse = false } = Astro.props;
+---
+<div class:list={["block", reverse && "reverse"]}>
+  <figure class="figure">
+    <img src={image} alt={caption?.[locale] ?? ""} loading="lazy" />
+    {caption && <figcaption>{caption[locale]}</figcaption>}
+  </figure>
+  <div class="narrative">
+    <p>{narrative[locale]}</p>
+  </div>
+</div>
+
+<style>
+  .block {
+    display: grid;
+    gap: var(--sp-8);
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    margin-bottom: var(--sp-12);
+  }
+  .block.reverse { grid-template-areas: "narrative figure"; }
+  .block.reverse .narrative { grid-area: narrative; }
+  .block.reverse .figure { grid-area: figure; }
+  .figure { margin: 0; background: var(--bg-surface); padding: var(--sp-2); border-radius: var(--r-md); }
+  .figure img { border-radius: var(--r-sm); }
+  figcaption {
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+    margin-top: var(--sp-2);
+    font-style: italic;
+  }
+  .narrative p {
+    font-size: var(--fs-lg);
+    line-height: 1.65;
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 720px) {
+    .block, .block.reverse { grid-template-columns: 1fr; grid-template-areas: "figure" "narrative"; }
+    .block.reverse .figure { grid-area: figure; }
+  }
+</style>
