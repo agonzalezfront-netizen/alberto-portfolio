@@ -1,43 +1,47 @@
-# Astro Starter Kit: Minimal
+# Alberto González — Personal Portfolio
 
-```sh
-npm create astro@latest -- --template minimal
+Bilingual (EN/ES) personal portfolio site. Built with Astro + MDX. Deployable as static.
+
+## Local development
+
+```bash
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Open `http://localhost:4321/en/` (or `/es/`).
 
-## 🚀 Project Structure
+## Build
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+npm run build
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Output: `dist/` (static site, deploy anywhere).
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Tests
 
-Any static assets, like images, can be placed in the `public/` directory.
+```bash
+npm test          # unit (Vitest)
+npm run test:e2e  # e2e (Playwright)
+```
 
-## 🧞 Commands
+## Adding a new project (Building now section)
 
-All commands are run from the root of the project, from a terminal:
+1. Create `src/content/projects/<slug>.mdx` with required frontmatter (see `src/content.config.ts` schema).
+2. Add cover image to `public/projects/<slug>/cover.png` (1600×900) or use SVG placeholder.
+3. Build will pick it up automatically; ordering follows the `weight` field (lower = first).
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Adding a new case study (Selected work section)
 
-## 👀 Want to learn more?
+1. Create `src/content/work/<slug>.mdx`.
+2. Add images to `public/work/<slug>/{cover.svg, 01.svg, 02.svg, ...}`.
+3. Reference each image in the MDX `blocks` array with caption + narrative.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## i18n
+
+Strings live in `src/i18n/{en,es}.json`. Helper: `getString(locale, key)`.
+
+## Hosting
+
+Currently local-only. When deploying, decide host (GitHub Pages with custom domain, cPanel, Vercel) and update `astro.config.mjs` `site` accordingly.
