@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 866 1196">
+  <rect width="866" height="1196" fill="#1a1410"/>
+  <rect width="866" height="1196" fill="url(#vignette)" opacity="0.8"/>
+  <defs>
+    <radialGradient id="vignette" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#3a2b1f" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0a0805" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <text x="50%" y="48%" fill="#d4a574" font-family="serif" font-size="56" text-anchor="middle" font-weight="500">Foto negra</text>
+  <text x="50%" y="55%" fill="#a89878" font-family="sans-serif" font-size="28" text-anchor="middle">replace at /profile-about.jpg</text>
+</svg>

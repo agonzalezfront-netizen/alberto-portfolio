@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 866 1196">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4a574"/>
+      <stop offset="100%" stop-color="#b8895c"/>
+    </linearGradient>
+  </defs>
+  <rect width="866" height="1196" fill="url(#g)"/>
+  <text x="50%" y="48%" fill="#3a2b1f" font-family="serif" font-size="56" text-anchor="middle" font-weight="500">Foto naranja</text>
+  <text x="50%" y="55%" fill="#3a2b1f" font-family="sans-serif" font-size="28" text-anchor="middle">replace at /profile-hero.jpg</text>
+</svg>
