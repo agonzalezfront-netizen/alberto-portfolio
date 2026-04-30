@@ -18,22 +18,23 @@ interface Project {
 interface Props { project: Project; locale: Locale; }
 const { project, locale } = Astro.props;
 const { title, summary, tags, cover, link, repo, year, role } = project.data;
+const cardId = `pc-${Math.random().toString(36).slice(2, 9)}`;
 ---
-<article class="project-card">
-  <a href={link} target="_blank" rel="noopener" class="cover-link">
+<article class="project-card tilt-card" id={cardId} data-reveal>
+  <a href={link} target="_blank" rel="noopener" class="cover-link" style="--tz: 40px;">
     <img src={cover} alt={title[locale]} loading="lazy" />
   </a>
   <div class="body">
-    <header class="card-header">
+    <header class="card-header" style="--tz: 20px;">
       <h3>{title[locale]}</h3>
       <span class="year">{year}</span>
     </header>
     <p class="role">{role[locale]}</p>
     <p class="summary">{summary[locale]}</p>
-    <ul class="tags">
+    <ul class="tags" style="--tz: 30px;">
       {tags.map((t) => <li>{t}</li>)}
     </ul>
-    <div class="actions">
+    <div class="actions" style="--tz: 60px;">
       <a href={link} target="_blank" rel="noopener">↗ {link.replace(/^https?:\/\//, "")}</a>
       {repo && <a href={repo} target="_blank" rel="noopener" class="secondary">repo</a>}
     </div>
@@ -46,17 +47,49 @@ const { title, summary, tags, cover, link, repo, year, role } = project.data;
     border: 1px solid var(--border-subtle);
     border-radius: var(--r-lg);
     overflow: hidden;
-    transition: border-color var(--t-base);
+    transition:
+      border-color var(--t-base),
+      transform 700ms cubic-bezier(0.2, 0.9, 0.3, 1.05),
+      box-shadow 300ms ease,
+      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    perspective: 800px;
+    transform-style: preserve-3d;
+    --tilt-x: 0;
+    --tilt-y: 0;
+    --tilt-max: 6;
+    /* Bake rotation into entry state so it is never overridden */
+    transform:
+      rotateY(calc(var(--tilt-x) * var(--tilt-max) * 1deg))
+      rotateX(calc(var(--tilt-y) * var(--tilt-max) * -1deg))
+      translateY(24px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    opacity: 0;
   }
-  .project-card:hover { border-color: var(--accent-amber); }
+  .project-card.is-revealed {
+    opacity: 1;
+    /* Bake rotation into revealed state too — slide-up animates translateY(24px → 0) */
+    transform:
+      rotateY(calc(var(--tilt-x) * var(--tilt-max) * 1deg))
+      rotateX(calc(var(--tilt-y) * var(--tilt-max) * -1deg))
+      translateY(0);
+  }
+  .project-card[data-tilt-active="1"].is-revealed {
+    transition: transform 80ms linear, box-shadow 300ms ease;
+  }
+  .project-card.is-revealed:hover {
+    border-color: var(--accent-amber);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+  .project-card > * {
+    transform: translateZ(var(--tz, 0));
+    transition: transform 700ms cubic-bezier(0.2, 0.9, 0.3, 1.05);
+  }
   .cover-link { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-elevated); }
   .cover-link img { width: 100%; height: 100%; object-fit: cover; }
-  .body { padding: var(--sp-6); }
+  .body { padding: var(--sp-6); transform-style: preserve-3d; }
+  .body > [style*="--tz"] { transform: translateZ(var(--tz, 0)); transition: transform 700ms cubic-bezier(0.2, 0.9, 0.3, 1.05); }
   .card-header { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-4); }
-  .card-header h3 {
-    font-size: var(--fs-xl);
-    margin: 0 0 var(--sp-2);
-  }
+  .card-header h3 { font-size: var(--fs-xl); margin: 0 0 var(--sp-2); }
   .year { color: var(--text-muted); font-family: var(--font-mono); font-size: var(--fs-sm); }
   .role { color: var(--text-muted); font-size: var(--fs-sm); margin: 0 0 var(--sp-3); }
   .summary { color: var(--text-secondary); margin: 0 0 var(--sp-4); }
@@ -72,4 +105,25 @@ const { title, summary, tags, cover, link, repo, year, role } = project.data;
   }
   .actions { display: flex; gap: var(--sp-4); font-size: var(--fs-sm); }
   .actions a.secondary { color: var(--text-muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-card > *,
+    .body > [style*="--tz"] {
+      transform: none !important;
+      transition: opacity 200ms ease !important;
+    }
+    .project-card { opacity: 1; }
+  }
 </style>
+
+<script define:vars={{ cardId }}>
+  (async () => {
+    const { attachTilt } = await import("../lib/motion/tilt");
+    const { observeReveal } = await import("../lib/motion/reveal");
+    const card = document.getElementById(cardId);
+    if (!card) return;
+    observeReveal([card], (el) => el.classList.add("is-revealed"));
+    attachTilt(card, { maxRotation: 6 });
+  })();
+</script>
