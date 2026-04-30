@@ -4,9 +4,11 @@ test.describe("ES↔EN view transitions", () => {
   test("navigating from /es/ to /en/ does not produce console errors", async ({ page }) => {
     const errors: string[] = [];
     // Filter out Vite dev-server transient errors after view transition:
-    // - 404/504 on dynamic module re-fetch (kinetic, tilt) are dev-only artefacts.
+    // - 404/504 on dynamic module re-fetch (kinetic, tilt, gsap) are dev-only artefacts.
+    // - Vite dep-optimisation chunk mismatches (settings-*.js) are dev-only noise.
     // - Generic "Failed to load resource" console errors from Vite HMR/optimize are noise.
-    const VITE_DEV_NOISE = /lib\/motion\/(kinetic|tilt)|Outdated Optimize Dep|Failed to load resource/;
+    const VITE_DEV_NOISE =
+      /lib\/motion\/(kinetic|tilt)|Outdated Optimize Dep|Failed to load resource|Failed to fetch dynamically imported module|node_modules\/.vite\/deps\//;
     page.on("pageerror", (e) => {
       if (!VITE_DEV_NOISE.test(e.message)) errors.push(e.message);
     });

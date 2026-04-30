@@ -5,5 +5,7 @@ export default defineConfig({
   test: {
     environment: "happy-dom",
     globals: false,
+    include: ["tests/unit/**/*.test.ts"],
+    exclude: ["tests/e2e/**"],
   },
 });
