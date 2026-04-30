@@ -1,0 +1,61 @@
+---
+// src/components/motion/TiltCard.astro
+// Wraps a slot with depth tilt. Children with style="--tz: 60px;" translateZ(60px).
+interface Props {
+  maxRotation?: number;
+  className?: string;
+}
+const { maxRotation = 8, className } = Astro.props;
+const id = `tc-${Math.random().toString(36).slice(2, 9)}`;
+---
+<div
+  id={id}
+  class:list={["tilt-card", className]}
+  data-max-rotation={maxRotation}
+>
+  <slot />
+</div>
+
+<style>
+  .tilt-card {
+    --tilt-x: 0;
+    --tilt-y: 0;
+    --tilt-max: 8;
+    --tilt-return-ms: 700;
+    perspective: 900px;
+    transform-style: preserve-3d;
+  }
+  .tilt-card > :global(*) {
+    transform-style: preserve-3d;
+    transform:
+      rotateY(calc(var(--tilt-x) * var(--tilt-max) * 1deg))
+      rotateX(calc(var(--tilt-y) * var(--tilt-max) * -1deg));
+    transition: transform var(--tilt-return-ms) cubic-bezier(0.2, 0.9, 0.3, 1.05);
+  }
+  /* When tilt is actively engaged, switch to the fast cursor-tracking transition */
+  .tilt-card[data-tilt-active="1"] > :global(*) {
+    transition: transform 80ms linear;
+  }
+  /* Layered children opt in via style="--tz: Npx;" */
+  .tilt-card :global([style*="--tz"]) {
+    transform: translateZ(var(--tz, 0));
+    transition: transform var(--tilt-return-ms) cubic-bezier(0.2, 0.9, 0.3, 1.05);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tilt-card,
+    .tilt-card > :global(*),
+    .tilt-card :global([style*="--tz"]) {
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<script define:vars={{ id, maxRotation }}>
+  (async () => {
+    const { attachTilt } = await import("../../lib/motion/tilt");
+    const el = document.getElementById(id);
+    if (!el) return;
+    attachTilt(el, { maxRotation });
+  })();
+</script>
