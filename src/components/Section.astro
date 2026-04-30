@@ -3,11 +3,10 @@
 interface Props { id?: string; heading?: string; intro?: string; }
 const { id, heading, intro } = Astro.props;
 const sectionId = id ?? `s-${Math.random().toString(36).slice(2, 9)}`;
-const headingId = `${sectionId}-h`;
 ---
-<section id={sectionId} class="section" data-reveal>
+<section id={sectionId} class="section section-anim" data-section-has-heading={heading ? "1" : "0"}>
   <div class="section-inner">
-    {heading && <h2 id={headingId} class="section-heading">{heading}</h2>}
+    {heading && <h2 class="section-heading">{heading}</h2>}
     {intro && <p class="section-intro">{intro}</p>}
     <div class="section-body"><slot /></div>
   </div>
@@ -59,22 +58,32 @@ const headingId = `${sectionId}-h`;
   }
 </style>
 
-<script define:vars={{ sectionId, headingId, hasHeading: Boolean(heading) }}>
-  (async () => {
-    const { kineticReveal } = await import("../lib/motion/kinetic");
-    const { observeReveal } = await import("../lib/motion/reveal");
-    const section = document.getElementById(sectionId);
-    if (!section) return;
+<script>
+  import { kineticReveal } from "../lib/motion/kinetic";
+  import { observeReveal } from "../lib/motion/reveal";
 
-    observeReveal([section], async (el) => {
+  function initSections() {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>(".section-anim:not(.sa-init)"));
+    if (sections.length === 0) return;
+    sections.forEach((s) => s.classList.add("sa-init"));
+
+    observeReveal(sections, async (el) => {
       el.classList.add("is-revealed");
+      const hasHeading = (el as HTMLElement).dataset.sectionHasHeading === "1";
       if (hasHeading) {
-        const heading = document.getElementById(headingId);
+        const heading = el.querySelector<HTMLElement>(".section-heading");
         if (heading) {
           heading.classList.add("kh-ready");
           await kineticReveal(heading, { delay: 0, stagger: 60, duration: 800 });
         }
       }
     });
-  })();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSections);
+  } else {
+    initSections();
+  }
+  document.addEventListener("astro:after-swap", initSections);
 </script>

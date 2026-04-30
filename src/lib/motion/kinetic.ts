@@ -1,3 +1,4 @@
+import { gsap } from "gsap";
 import { prefersReduced } from "./reduced-motion";
 
 /**
@@ -87,7 +88,6 @@ export async function kineticReveal(
     return;
   }
 
-  const { gsap } = await import("gsap");
   gsap.set(inners, { yPercent: 110, opacity: 0 });
   gsap.to(inners, {
     yPercent: 0,

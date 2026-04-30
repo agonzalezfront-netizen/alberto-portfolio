@@ -11,7 +11,7 @@ const id = `tc-${Math.random().toString(36).slice(2, 9)}`;
 <div
   id={id}
   class:list={["tilt-card", className]}
-  data-max-rotation={maxRotation}
+  data-tilt-max-rotation={maxRotation}
 >
   <slot />
 </div>
@@ -51,11 +51,31 @@ const id = `tc-${Math.random().toString(36).slice(2, 9)}`;
   }
 </style>
 
-<script define:vars={{ id, maxRotation }}>
-  (async () => {
-    const { attachTilt } = await import("../../lib/motion/tilt");
-    const el = document.getElementById(id);
-    if (!el) return;
-    attachTilt(el, { maxRotation });
-  })();
+<script>
+  import { attachTilt } from "../../lib/motion/tilt";
+
+  const tiltCleanups = new WeakMap<HTMLElement, () => void>();
+
+  function initTiltCards() {
+    document.querySelectorAll<HTMLElement>(".tilt-card:not(.tc-init)").forEach((el) => {
+      el.classList.add("tc-init");
+      const maxRotation = parseInt(el.dataset.tiltMaxRotation ?? "8", 10);
+      const cleanup = attachTilt(el, { maxRotation });
+      tiltCleanups.set(el, cleanup);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTiltCards);
+  } else {
+    initTiltCards();
+  }
+
+  document.addEventListener("astro:before-swap", () => {
+    document.querySelectorAll<HTMLElement>(".tilt-card.tc-init").forEach((el) => {
+      const cleanup = tiltCleanups.get(el);
+      if (cleanup) cleanup();
+    });
+  });
+  document.addEventListener("astro:after-swap", initTiltCards);
 </script>

@@ -18,9 +18,8 @@ interface Project {
 interface Props { project: Project; locale: Locale; }
 const { project, locale } = Astro.props;
 const { title, summary, tags, cover, link, repo, year, role } = project.data;
-const cardId = `pc-${Math.random().toString(36).slice(2, 9)}`;
 ---
-<article class="project-card tilt-card" id={cardId} data-reveal>
+<article class="project-card">
   <a href={link} target="_blank" rel="noopener" class="cover-link" style="--tz: 40px;">
     <img src={cover} alt={title[locale]} loading="lazy" />
   </a>
@@ -117,13 +116,22 @@ const cardId = `pc-${Math.random().toString(36).slice(2, 9)}`;
   }
 </style>
 
-<script define:vars={{ cardId }}>
-  (async () => {
-    const { attachTilt } = await import("../lib/motion/tilt");
-    const { observeReveal } = await import("../lib/motion/reveal");
-    const card = document.getElementById(cardId);
-    if (!card) return;
-    observeReveal([card], (el) => el.classList.add("is-revealed"));
-    attachTilt(card, { maxRotation: 6 });
-  })();
+<script>
+  import { attachTilt } from "../lib/motion/tilt";
+  import { observeReveal } from "../lib/motion/reveal";
+
+  function initProjectCards() {
+    const cards = Array.from(document.querySelectorAll<HTMLElement>(".project-card:not(.pc-init)"));
+    if (cards.length === 0) return;
+    cards.forEach((card) => card.classList.add("pc-init"));
+    observeReveal(cards, (el) => el.classList.add("is-revealed"));
+    cards.forEach((card) => attachTilt(card, { maxRotation: 6 }));
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initProjectCards);
+  } else {
+    initProjectCards();
+  }
+  document.addEventListener("astro:after-swap", initProjectCards);
 </script>
