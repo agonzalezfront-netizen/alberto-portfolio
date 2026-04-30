@@ -1,3 +1,5 @@
+import { prefersReduced } from "./reduced-motion";
+
 /**
  * Splits the textContent of `el` into words, wrapping each in
  * <span class="word"><span>word</span></span>. Returns the inner spans
@@ -32,4 +34,67 @@ export function splitWords(el: HTMLElement): HTMLElement[] {
   });
 
   return inners;
+}
+
+export interface KineticOptions {
+  /** ms before the timeline starts */
+  delay?: number;
+  /** ms between consecutive word reveals */
+  stagger?: number;
+  /** total reveal duration per word (ms) */
+  duration?: number;
+  /** indices (0-based) of words to render in accent color */
+  accentWords?: number[];
+  /** CSS color for accent words (must be a valid CSS color) */
+  accentColor?: string;
+}
+
+const DEFAULTS: Required<Omit<KineticOptions, "accentWords" | "accentColor">> = {
+  delay: 0,
+  stagger: 80,
+  duration: 900,
+};
+
+/**
+ * Splits `el` into words and animates each word's inner span from
+ * translateY(110%) opacity:0 → translateY(0) opacity:1.
+ * If `prefersReduced()` is true, falls back to instantaneous reveal
+ * (no movement, opacity:1 immediately) and skips GSAP entirely.
+ *
+ * The element MUST have these CSS rules applied (added in Task 8):
+ *   .word { display: inline-block; overflow: hidden; vertical-align: bottom; }
+ *   .word > span { display: inline-block; }
+ */
+export async function kineticReveal(
+  el: HTMLElement,
+  options: KineticOptions = {}
+): Promise<void> {
+  const opts = { ...DEFAULTS, ...options };
+  const inners = splitWords(el);
+
+  // Apply accent color before animation kicks off
+  if (options.accentWords && options.accentColor) {
+    options.accentWords.forEach((idx) => {
+      if (inners[idx]) inners[idx].style.color = options.accentColor!;
+    });
+  }
+
+  if (prefersReduced()) {
+    inners.forEach((s) => {
+      s.style.transform = "translateY(0)";
+      s.style.opacity = "1";
+    });
+    return;
+  }
+
+  const { gsap } = await import("gsap");
+  gsap.set(inners, { yPercent: 110, opacity: 0 });
+  gsap.to(inners, {
+    yPercent: 0,
+    opacity: 1,
+    duration: opts.duration / 1000,
+    delay: opts.delay / 1000,
+    stagger: opts.stagger / 1000,
+    ease: "expo.out",
+  });
 }
