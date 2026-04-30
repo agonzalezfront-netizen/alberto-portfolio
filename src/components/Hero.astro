@@ -269,12 +269,20 @@ const stats = locale === "es"
   import { kineticReveal } from "../lib/motion/kinetic";
   import { attachTilt } from "../lib/motion/tilt";
 
+  let tiltCleanup: (() => void) | null = null;
+
   function init() {
     const stage = document.getElementById("hero-stage");
     const greeting = document.getElementById("hero-greeting");
     const lead = document.getElementById("hero-lead");
     const ctas = document.getElementById("hero-ctas");
     if (!stage || !greeting || !lead || !ctas) return;
+
+    // Release any previous tilt listener (re-init on view-transition swap)
+    if (tiltCleanup) {
+      tiltCleanup();
+      tiltCleanup = null;
+    }
 
     greeting.classList.add("kh-ready");
     lead.classList.add("kh-ready");
@@ -285,9 +293,8 @@ const stats = locale === "es"
       delay: 600,
       stagger: 100,
       duration: 900,
-      // last word colored amber
     }).then(() => {
-      // We can color the last word as accent post-split:
+      // Color the last word as accent post-split
       const words = lead.querySelectorAll<HTMLElement>(".word > span");
       const last = words[words.length - 1];
       if (last) last.style.color = "var(--accent-amber)";
@@ -296,8 +303,8 @@ const stats = locale === "es"
     // Reveal CTAs after the lead finishes (~1300ms total)
     setTimeout(() => ctas.classList.add("is-revealed"), 1300);
 
-    // Depth tilt
-    attachTilt(stage, { maxRotation: 10, returnDuration: 700 });
+    // Depth tilt — store cleanup for the next swap
+    tiltCleanup = attachTilt(stage, { maxRotation: 10, returnDuration: 700 });
   }
 
   // Run on load AND on Astro view-transition swap
