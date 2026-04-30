@@ -2,12 +2,14 @@
 // src/components/Section.astro
 interface Props { id?: string; heading?: string; intro?: string; }
 const { id, heading, intro } = Astro.props;
+const sectionId = id ?? `s-${Math.random().toString(36).slice(2, 9)}`;
+const headingId = `${sectionId}-h`;
 ---
-<section id={id} class="section">
+<section id={sectionId} class="section" data-reveal>
   <div class="section-inner">
-    {heading && <h2 class="section-heading">{heading}</h2>}
+    {heading && <h2 id={headingId} class="section-heading">{heading}</h2>}
     {intro && <p class="section-intro">{intro}</p>}
-    <slot />
+    <div class="section-body"><slot /></div>
   </div>
 </section>
 
@@ -19,10 +21,60 @@ const { id, heading, intro } = Astro.props;
     margin-bottom: var(--sp-4);
     color: var(--accent-amber);
   }
+  .section-heading:not(.kh-ready) { visibility: hidden; }
+  .section-heading :global(.word) {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+  .section-heading :global(.word > span) {
+    display: inline-block;
+    will-change: transform, opacity;
+  }
   .section-intro {
     font-size: var(--fs-lg);
     color: var(--text-secondary);
     max-width: 720px;
     margin-bottom: var(--sp-8);
   }
+  .section-intro,
+  .section-body {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 150ms;
+  }
+  .section.is-revealed .section-intro,
+  .section.is-revealed .section-body {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .section-heading:not(.kh-ready) { visibility: visible; }
+    .section-intro, .section-body {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
 </style>
+
+<script define:vars={{ sectionId, headingId, hasHeading: Boolean(heading) }}>
+  (async () => {
+    const { kineticReveal } = await import("../lib/motion/kinetic");
+    const { observeReveal } = await import("../lib/motion/reveal");
+    const section = document.getElementById(sectionId);
+    if (!section) return;
+
+    observeReveal([section], async (el) => {
+      el.classList.add("is-revealed");
+      if (hasHeading) {
+        const heading = document.getElementById(headingId);
+        if (heading) {
+          heading.classList.add("kh-ready");
+          await kineticReveal(heading, { delay: 0, stagger: 60, duration: 800 });
+        }
+      }
+    });
+  })();
+</script>
