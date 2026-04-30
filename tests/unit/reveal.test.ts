@@ -40,7 +40,7 @@ describe("observeReveal", () => {
     const a = document.createElement("div");
     const cb = vi.fn();
     observeReveal([a], cb);
-    lastCallback!([{ target: a, isIntersecting: true } as IntersectionObserverEntry]);
+    lastCallback!([{ target: a, isIntersecting: true } as unknown as IntersectionObserverEntry]);
     expect(cb).toHaveBeenCalledOnce();
     expect(cb).toHaveBeenCalledWith(a);
   });
@@ -48,7 +48,7 @@ describe("observeReveal", () => {
   it("unobserves the element after first intersection (one-shot)", () => {
     const a = document.createElement("div");
     observeReveal([a], () => {});
-    lastCallback!([{ target: a, isIntersecting: true } as IntersectionObserverEntry]);
+    lastCallback!([{ target: a, isIntersecting: true } as unknown as IntersectionObserverEntry]);
     expect(unobserved).toContain(a);
   });
 
@@ -56,7 +56,7 @@ describe("observeReveal", () => {
     const a = document.createElement("div");
     const cb = vi.fn();
     observeReveal([a], cb);
-    lastCallback!([{ target: a, isIntersecting: false } as IntersectionObserverEntry]);
+    lastCallback!([{ target: a, isIntersecting: false } as unknown as IntersectionObserverEntry]);
     expect(cb).not.toHaveBeenCalled();
   });
 });
