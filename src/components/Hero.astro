@@ -22,12 +22,13 @@ const stats = locale === "es"
       { n: "+1", label: "SaaS founder" },
     ];
 ---
-<section class="hero">
+<section class="hero" id="hero-stage">
   <span class="vertical-label" aria-hidden="true">{verticalLabel}</span>
+  <span class="watermark" aria-hidden="true" style="--tz: -200px;">PORTFOLIO</span>
 
-  <div class="hero-grid">
+  <div class="hero-grid" id="hero-grid">
     <div class="hero-text">
-      <ul class="stats">
+      <ul class="stats" style="--tz: 20px;">
         {stats.map((s) => (
           <li>
             <span class="stat-n">{s.n}</span>
@@ -36,19 +37,19 @@ const stats = locale === "es"
         ))}
       </ul>
 
-      <h1 class="greeting">{greeting}</h1>
-      <p class="lead">{lead}</p>
+      <h1 class="greeting" id="hero-greeting" style="--tz: 40px;">{greeting}</h1>
+      <p class="lead" id="hero-lead" style="--tz: 30px;">{lead}</p>
 
       <p class="tagline">{getString(locale, "hero.tagline")}</p>
       <p class="subtitle">{getString(locale, "hero.subtitle")}</p>
 
-      <div class="ctas">
+      <div class="ctas" id="hero-ctas" style="--tz: 50px;">
         <a class="cta primary" href="#building-now">{getString(locale, "hero.cta_primary")}</a>
         <a class="cta secondary" href="#selected-work">{getString(locale, "hero.cta_secondary")}</a>
       </div>
     </div>
 
-    <div class="hero-photo">
+    <div class="hero-photo" style="--tz: 60px;">
       <img
         src="/profile-hero.png"
         alt="Alberto González"
@@ -58,8 +59,6 @@ const stats = locale === "es"
       />
     </div>
   </div>
-
-  <span class="watermark" aria-hidden="true">PORTFOLIO</span>
 </section>
 
 <style>
@@ -68,6 +67,12 @@ const stats = locale === "es"
     padding: var(--sp-12) var(--sp-6) var(--sp-16);
     overflow: hidden;
     min-height: 600px;
+    perspective: 1400px;
+    perspective-origin: center 40%;
+    --tilt-x: 0;
+    --tilt-y: 0;
+    --tilt-max: 10;
+    --tilt-return-ms: 700;
   }
 
   .hero-grid {
@@ -79,9 +84,39 @@ const stats = locale === "es"
     grid-template-columns: 1.1fr 1fr;
     gap: var(--sp-12);
     align-items: center;
+    transform-style: preserve-3d;
+    transform:
+      rotateY(calc(var(--tilt-x) * var(--tilt-max) * 1deg))
+      rotateX(calc(var(--tilt-y) * var(--tilt-max) * -1deg));
+    transition: transform var(--tilt-return-ms) cubic-bezier(0.2, 0.9, 0.3, 1.05);
+  }
+  .hero[data-tilt-active="1"] .hero-grid { transition: transform 80ms linear; }
+
+  .hero-grid > *,
+  .hero-text > [style*="--tz"],
+  .hero-photo {
+    transform: translateZ(var(--tz, 0));
+    transition: transform var(--tilt-return-ms) cubic-bezier(0.2, 0.9, 0.3, 1.05);
   }
 
-  .hero-text { display: flex; flex-direction: column; gap: var(--sp-4); }
+  .hero-text { display: flex; flex-direction: column; gap: var(--sp-4); transform-style: preserve-3d; }
+
+  /* Kinetic: hide before split runs */
+  .greeting:not(.kh-ready),
+  .lead:not(.kh-ready) {
+    visibility: hidden;
+  }
+  .greeting :global(.word),
+  .lead :global(.word) {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+  .greeting :global(.word > span),
+  .lead :global(.word > span) {
+    display: inline-block;
+    will-change: transform, opacity;
+  }
 
   .stats {
     list-style: none;
@@ -136,7 +171,11 @@ const stats = locale === "es"
     margin: 0 0 var(--sp-6);
   }
 
-  .ctas { display: flex; gap: var(--sp-3); flex-wrap: wrap; margin-top: var(--sp-2); }
+  .ctas { display: flex; gap: var(--sp-3); flex-wrap: wrap; margin-top: var(--sp-2); opacity: 0; transform: translateZ(50px) translateY(8px); }
+  .ctas.is-revealed { animation: ctaIn 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  @keyframes ctaIn {
+    to { opacity: 1; transform: translateZ(50px) translateY(0); }
+  }
   .cta {
     padding: var(--sp-3) var(--sp-6);
     border-radius: var(--r-md);
@@ -201,6 +240,8 @@ const stats = locale === "es"
     z-index: 0;
     user-select: none;
     overflow: hidden;
+    transform: translateX(calc(var(--tilt-x) * 20px)) translateZ(var(--tz, -200px));
+    transition: transform var(--tilt-return-ms) cubic-bezier(0.2, 0.9, 0.3, 1.05);
   }
 
   @media (max-width: 880px) {
@@ -210,4 +251,60 @@ const stats = locale === "es"
     .watermark { font-size: 24vw; }
     .greeting { font-size: clamp(56px, 18vw, 120px); }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-grid,
+    .hero-grid > *,
+    .hero-photo,
+    .watermark {
+      transform: none !important;
+      transition: none !important;
+    }
+    .greeting:not(.kh-ready), .lead:not(.kh-ready) { visibility: visible; }
+    .ctas { opacity: 1; transform: none; }
+  }
 </style>
+
+<script>
+  import { kineticReveal } from "../lib/motion/kinetic";
+  import { attachTilt } from "../lib/motion/tilt";
+
+  function init() {
+    const stage = document.getElementById("hero-stage");
+    const greeting = document.getElementById("hero-greeting");
+    const lead = document.getElementById("hero-lead");
+    const ctas = document.getElementById("hero-ctas");
+    if (!stage || !greeting || !lead || !ctas) return;
+
+    greeting.classList.add("kh-ready");
+    lead.classList.add("kh-ready");
+
+    // Kinetic timeline: greeting → lead → CTAs fade-up
+    kineticReveal(greeting, { delay: 200, stagger: 80, duration: 900 });
+    kineticReveal(lead, {
+      delay: 600,
+      stagger: 100,
+      duration: 900,
+      // last word colored amber
+    }).then(() => {
+      // We can color the last word as accent post-split:
+      const words = lead.querySelectorAll<HTMLElement>(".word > span");
+      const last = words[words.length - 1];
+      if (last) last.style.color = "var(--accent-amber)";
+    });
+
+    // Reveal CTAs after the lead finishes (~1300ms total)
+    setTimeout(() => ctas.classList.add("is-revealed"), 1300);
+
+    // Depth tilt
+    attachTilt(stage, { maxRotation: 10, returnDuration: 700 });
+  }
+
+  // Run on load AND on Astro view-transition swap
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+  document.addEventListener("astro:after-swap", init);
+</script>
