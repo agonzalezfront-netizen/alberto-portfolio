@@ -1,1 +1,217 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><rect fill="#2a1f15" width="1600" height="900"/><text x="50%" y="50%" fill="#d4a574" font-family="serif" font-size="80" text-anchor="middle" dominant-baseline="middle">pulsed</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="pulsed-cover-title">
+  <title id="pulsed-cover-title">Pulsed · B2B SaaS for OTECs in Chile</title>
+  <defs>
+    <radialGradient id="ps-bg" cx="65%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#0d1f38"/>
+      <stop offset="65%" stop-color="#050c1a"/>
+      <stop offset="100%" stop-color="#020610"/>
+    </radialGradient>
+    <linearGradient id="ps-purple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="ps-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="ps-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#ps-bg)"/>
+
+  <!-- Network pattern (replicating Pulsed's net-canvas) -->
+  <g opacity="0.55">
+    <!-- Connection lines -->
+    <g stroke="#1a3253" stroke-width="0.8" fill="none" opacity="0.5">
+      <line x1="80" y1="120" x2="280" y2="220"/>
+      <line x1="280" y1="220" x2="180" y2="380"/>
+      <line x1="180" y1="380" x2="380" y2="480"/>
+      <line x1="380" y1="480" x2="120" y2="620"/>
+      <line x1="280" y1="220" x2="480" y2="180"/>
+      <line x1="480" y1="180" x2="380" y2="480"/>
+      <line x1="80" y1="120" x2="180" y2="380"/>
+      <line x1="120" y1="620" x2="280" y2="780"/>
+      <line x1="380" y1="480" x2="280" y2="780"/>
+    </g>
+    <!-- Dots -->
+    <g fill="#a78bfa">
+      <circle cx="80" cy="120" r="2.5" opacity="0.7"/>
+      <circle cx="280" cy="220" r="3" opacity="0.85"/>
+      <circle cx="180" cy="380" r="2" opacity="0.6"/>
+      <circle cx="380" cy="480" r="3" opacity="0.85"/>
+      <circle cx="120" cy="620" r="2" opacity="0.5"/>
+      <circle cx="480" cy="180" r="2.5" opacity="0.7"/>
+      <circle cx="280" cy="780" r="2" opacity="0.4"/>
+    </g>
+  </g>
+
+  <!-- Top bar: hero badge + nav -->
+  <g font-family="Inter, system-ui, sans-serif">
+    <!-- Logo -->
+    <text x="120" y="106" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-0.5">Pulsed</text>
+    <!-- Nav -->
+    <g font-size="13" fill="rgba(255,255,255,0.5)" letter-spacing="0.5">
+      <text x="280" y="106">Producto</text>
+      <text x="376" y="106">Features</text>
+      <text x="468" y="106">Precios</text>
+      <text x="544" y="106">Contacto</text>
+    </g>
+  </g>
+
+  <!-- Top right: piloto badge -->
+  <g transform="translate(1480 90)" font-family="Inter, system-ui, sans-serif">
+    <rect x="-260" y="-19" width="260" height="38" rx="19" fill="rgba(167,139,250,0.12)" stroke="rgba(167,139,250,0.4)" stroke-width="1"/>
+    <circle cx="-228" cy="0" r="4" fill="#a78bfa"/>
+    <text x="-208" y="5" font-size="13" fill="rgba(255,255,255,0.85)" font-weight="500">EN PILOTO · ACCESO ANTICIPADO</text>
+  </g>
+
+  <!-- Hero badge -->
+  <g transform="translate(120 200)" font-family="Inter, system-ui, sans-serif">
+    <rect x="0" y="-22" width="280" height="40" rx="20" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+    <text x="20" y="4" font-size="13" fill="rgba(255,255,255,0.55)" font-weight="600" letter-spacing="1.5">🇨🇱  Diseñado para OTECs en Chile</text>
+  </g>
+
+  <!-- Hero text -->
+  <g font-family="Inter, system-ui, sans-serif" font-weight="800" letter-spacing="-2">
+    <text x="120" y="350" font-size="72" fill="#ffffff">Gestiona tu OTEC</text>
+    <text x="120" y="440" font-size="72" fill="#ffffff">con <tspan fill="url(#ps-purple)">precisión total</tspan></text>
+  </g>
+
+  <!-- Body -->
+  <g font-family="Inter, system-ui, sans-serif" font-size="20" fill="rgba(255,255,255,0.55)" font-weight="400">
+    <text x="120" y="510">La plataforma que conecta datos SENCE,</text>
+    <text x="120" y="540">seguimiento de alumnos y comunicaciones</text>
+    <text x="120" y="570">en un solo lugar.</text>
+  </g>
+
+  <!-- CTA -->
+  <g transform="translate(120 620)" font-family="Inter, system-ui, sans-serif">
+    <rect x="0" y="0" width="200" height="48" rx="24" fill="rgba(167,139,250,0.18)" stroke="rgba(167,139,250,0.45)" stroke-width="1"/>
+    <text x="100" y="30" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="600">Solicitar Demo  ↗</text>
+  </g>
+
+  <!-- Trust -->
+  <g transform="translate(120 700)" font-family="Inter, system-ui, sans-serif">
+    <circle cx="6" cy="6" r="6" fill="#34d399"/>
+    <text x="20" y="11" font-size="13" fill="rgba(255,255,255,0.6)">9.2/10 satisfacción · 3 de 3 OTECs firmarían piloto</text>
+  </g>
+
+  <!-- ========== Right side: Hero panel mockup ========== -->
+  <g transform="translate(870 170)" font-family="Inter, system-ui, sans-serif">
+    <!-- Panel frame -->
+    <rect x="0" y="0" width="600" height="560" rx="20" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+
+    <!-- Header -->
+    <g>
+      <text x="28" y="48" font-size="14" fill="#ffffff" font-weight="700">Panel de Control</text>
+      <g transform="translate(498 30)">
+        <rect x="0" y="0" width="80" height="28" rx="14" fill="rgba(34,211,238,0.12)" stroke="rgba(34,211,238,0.3)"/>
+        <circle cx="14" cy="14" r="4" fill="#22d3ee"/>
+        <text x="24" y="18" font-size="11" fill="#22d3ee" font-weight="600" letter-spacing="0.5">LIVE</text>
+      </g>
+    </g>
+
+    <!-- Divider -->
+    <line x1="0" y1="74" x2="600" y2="74" stroke="rgba(255,255,255,0.06)"/>
+
+    <!-- Main metric: donut + info -->
+    <g transform="translate(36 110)">
+      <!-- Donut background -->
+      <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="14"/>
+      <!-- Donut filled (78%) -->
+      <circle cx="80" cy="80" r="68" fill="none" stroke="url(#ps-purple)" stroke-width="14"
+              stroke-dasharray="333.5 427" stroke-dashoffset="0"
+              transform="rotate(-90 80 80)" stroke-linecap="round"/>
+      <!-- Donut center text -->
+      <text x="80" y="76" text-anchor="middle" font-size="34" font-weight="800" fill="#ffffff">78%</text>
+      <text x="80" y="98" text-anchor="middle" font-size="11" fill="rgba(255,255,255,0.45)" letter-spacing="1">RETENCIÓN</text>
+
+      <!-- Info right of donut -->
+      <g transform="translate(180 12)">
+        <text x="0" y="14" font-size="11" fill="rgba(255,255,255,0.45)" letter-spacing="2">CURSO ACTIVO</text>
+        <text x="0" y="42" font-size="20" font-weight="700" fill="#ffffff">Excel Avanzado · 03</text>
+        <text x="0" y="68" font-size="13" fill="rgba(255,255,255,0.55)">Tutor: Carla Ríos · 32 alumnos</text>
+
+        <!-- Badge -->
+        <g transform="translate(0 84)">
+          <rect x="0" y="0" width="124" height="28" rx="14" fill="rgba(251,191,36,0.1)" stroke="rgba(251,191,36,0.3)"/>
+          <circle cx="14" cy="14" r="4" fill="#fbbf24"/>
+          <text x="24" y="18" font-size="11" fill="#fbbf24" font-weight="600" letter-spacing="0.5">5 EN RIESGO</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Pulso engine list (16 situations preview) -->
+    <g transform="translate(36 290)">
+      <text x="0" y="0" font-size="11" fill="rgba(255,255,255,0.4)" letter-spacing="2.5" font-weight="600">MOTOR PULSO · 16 SITUACIONES</text>
+
+      <!-- Situation cards -->
+      <g transform="translate(0 22)">
+        <rect x="0" y="0" width="528" height="44" rx="10" fill="rgba(167,139,250,0.06)" stroke="rgba(167,139,250,0.2)" stroke-width="1"/>
+        <circle cx="24" cy="22" r="6" fill="#a78bfa"/>
+        <text x="44" y="20" font-size="13" fill="#ffffff" font-weight="600">Baja asistencia 3 sesiones consecutivas</text>
+        <text x="44" y="36" font-size="11" fill="rgba(255,255,255,0.45)">5 alumnos · acción sugerida: contacto WhatsApp</text>
+        <text x="490" y="28" text-anchor="end" font-size="11" font-weight="600" fill="#a78bfa">→</text>
+      </g>
+
+      <g transform="translate(0 76)">
+        <rect x="0" y="0" width="528" height="44" rx="10" fill="rgba(248,113,113,0.06)" stroke="rgba(248,113,113,0.2)" stroke-width="1"/>
+        <circle cx="24" cy="22" r="6" fill="#f87171"/>
+        <text x="44" y="20" font-size="13" fill="#ffffff" font-weight="600">Caída fuerte en notas (>20%)</text>
+        <text x="44" y="36" font-size="11" fill="rgba(255,255,255,0.45)">2 alumnos · acción sugerida: tutoría</text>
+        <text x="490" y="28" text-anchor="end" font-size="11" font-weight="600" fill="#f87171">→</text>
+      </g>
+
+      <g transform="translate(0 130)">
+        <rect x="0" y="0" width="528" height="44" rx="10" fill="rgba(52,211,153,0.06)" stroke="rgba(52,211,153,0.2)" stroke-width="1"/>
+        <circle cx="24" cy="22" r="6" fill="#34d399"/>
+        <text x="44" y="20" font-size="13" fill="#ffffff" font-weight="600">Recuperación tras alerta</text>
+        <text x="44" y="36" font-size="11" fill="rgba(255,255,255,0.45)">3 alumnos · cerrar seguimiento</text>
+        <text x="490" y="28" text-anchor="end" font-size="11" font-weight="600" fill="#34d399">→</text>
+      </g>
+    </g>
+
+    <!-- Bottom row stats -->
+    <g transform="translate(36 480)" font-family="Inter, system-ui, sans-serif">
+      <g>
+        <text x="0" y="0" font-size="11" fill="rgba(255,255,255,0.4)" letter-spacing="2" font-weight="600">ASISTENCIA</text>
+        <text x="0" y="28" font-size="22" font-weight="800" fill="#ffffff">87.4<tspan font-size="14" fill="rgba(255,255,255,0.5)">%</tspan></text>
+      </g>
+      <g transform="translate(180 0)">
+        <text x="0" y="0" font-size="11" fill="rgba(255,255,255,0.4)" letter-spacing="2" font-weight="600">EN PROGRESO</text>
+        <text x="0" y="28" font-size="22" font-weight="800" fill="#ffffff">324</text>
+      </g>
+      <g transform="translate(360 0)">
+        <text x="0" y="0" font-size="11" fill="rgba(255,255,255,0.4)" letter-spacing="2" font-weight="600">SINCRONIZADO</text>
+        <text x="0" y="28" font-size="22" font-weight="800" fill="url(#ps-cyan)">SENCE</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Footer tags -->
+  <g transform="translate(120 800)" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500">
+    <rect x="0" y="0" width="92" height="32" rx="16" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="46" y="21" text-anchor="middle" fill="rgba(255,255,255,0.7)">B2B SaaS</text>
+
+    <rect x="104" y="0" width="120" height="32" rx="16" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="164" y="21" text-anchor="middle" fill="rgba(255,255,255,0.7)">design system</text>
+
+    <rect x="236" y="0" width="68" height="32" rx="16" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="270" y="21" text-anchor="middle" fill="rgba(255,255,255,0.7)">React</text>
+
+    <rect x="316" y="0" width="68" height="32" rx="16" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="350" y="21" text-anchor="middle" fill="rgba(255,255,255,0.7)">Flask</text>
+
+    <rect x="396" y="0" width="60" height="32" rx="16" fill="rgba(34,211,238,0.1)" stroke="rgba(34,211,238,0.3)"/>
+    <text x="426" y="21" text-anchor="middle" fill="#22d3ee" font-weight="600">live</text>
+  </g>
+
+  <!-- Footer line -->
+  <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="rgba(255,255,255,0.3)" letter-spacing="2">
+    <text x="120" y="868">PULSED · pulsed.cl · 2024-2026</text>
+    <text x="1480" y="868" text-anchor="end" fill="rgba(255,255,255,0.5)" font-weight="600">Founder · Designer · Frontend</text>
+  </g>
+</svg>
