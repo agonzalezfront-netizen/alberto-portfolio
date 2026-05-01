@@ -1,1 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><rect fill="#3a2b1f" width="1600" height="900"/><text x="50%" y="50%" fill="#d4a574" font-family="serif" font-size="60" text-anchor="middle" dominant-baseline="middle">adereso · 03</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="adereso-03-title">
+  <title id="adereso-03-title">Multi-client adaptations — Salsa</title>
+  <defs>
+    <radialGradient id="ad03-glow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#5b3fd9" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#5b3fd9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#0a0a0a"/>
+  <rect width="1600" height="900" fill="url(#ad03-glow)"/>
+
+  <g font-family="Inter, system-ui, sans-serif" font-size="12" letter-spacing="3">
+    <rect x="120" y="78" width="280" height="36" rx="18" fill="#161616" stroke="#2a2a2a" stroke-width="1"/>
+    <text x="260" y="101" text-anchor="middle" fill="#FFD600" font-weight="600">03 · ONE SYSTEM, MANY CLIENTS</text>
+  </g>
+
+  <text x="120" y="280" font-family="Inter, system-ui, sans-serif" font-size="200" font-weight="700" fill="#141414" letter-spacing="-8">03</text>
+
+  <g font-family="Inter, system-ui, sans-serif" font-weight="700" letter-spacing="-3">
+    <text x="120" y="380" font-size="84" fill="#ffffff">Variation</text>
+    <text x="120" y="480" font-size="84" fill="#FFD600">without forks.</text>
+  </g>
+
+  <text x="120" y="540" font-family="Inter, system-ui, sans-serif" font-size="15" letter-spacing="3" fill="#666" font-weight="500">DESIGN SYSTEM · TOKENS · MODULAR FLOWS</text>
+
+  <!-- Client tiles row (RETAIL ADERESO base) -->
+  <g transform="translate(120 600)" font-family="Inter, system-ui, sans-serif">
+    <!-- Client A: Retail (yellow) -->
+    <g>
+      <rect x="0" y="0" width="180" height="200" rx="20" fill="#161616" stroke="#FFD600" stroke-width="1.5"/>
+      <text x="22" y="36" font-size="13" letter-spacing="2" fill="#FFD600" font-weight="600">RETAIL</text>
+      <text x="22" y="100" font-size="56" font-weight="700" fill="#FFD600">A</text>
+      <line x1="22" y1="128" x2="158" y2="128" stroke="#FFD600" stroke-width="1" opacity="0.4"/>
+      <rect x="22" y="146" width="116" height="10" rx="5" fill="#FFD600" opacity="0.55"/>
+      <rect x="22" y="166" width="80" height="10" rx="5" fill="#FFD600" opacity="0.3"/>
+    </g>
+    <!-- Client B: Insurance (orange) -->
+    <g transform="translate(220 0)">
+      <rect x="0" y="0" width="180" height="200" rx="20" fill="#161616" stroke="#ff6b35" stroke-width="1.5"/>
+      <text x="22" y="36" font-size="13" letter-spacing="2" fill="#ff6b35" font-weight="600">INSURANCE</text>
+      <text x="22" y="100" font-size="56" font-weight="700" fill="#ff6b35">B</text>
+      <line x1="22" y1="128" x2="158" y2="128" stroke="#ff6b35" stroke-width="1" opacity="0.4"/>
+      <rect x="22" y="146" width="80" height="10" rx="5" fill="#ff6b35" opacity="0.55"/>
+      <rect x="22" y="166" width="116" height="10" rx="5" fill="#ff6b35" opacity="0.3"/>
+    </g>
+    <!-- Client C: Logistics (green) -->
+    <g transform="translate(440 0)">
+      <rect x="0" y="0" width="180" height="200" rx="20" fill="#161616" stroke="#00d97e" stroke-width="1.5"/>
+      <text x="22" y="36" font-size="13" letter-spacing="2" fill="#00d97e" font-weight="600">LOGISTICS</text>
+      <text x="22" y="100" font-size="56" font-weight="700" fill="#00d97e">C</text>
+      <line x1="22" y1="128" x2="158" y2="128" stroke="#00d97e" stroke-width="1" opacity="0.4"/>
+      <rect x="22" y="146" width="100" height="10" rx="5" fill="#00d97e" opacity="0.55"/>
+      <rect x="22" y="166" width="116" height="10" rx="5" fill="#00d97e" opacity="0.3"/>
+    </g>
+    <!-- Client D: Food (purple) -->
+    <g transform="translate(660 0)">
+      <rect x="0" y="0" width="180" height="200" rx="20" fill="#161616" stroke="#5b3fd9" stroke-width="1.5"/>
+      <text x="22" y="36" font-size="13" letter-spacing="2" fill="#5b3fd9" font-weight="600">FOOD</text>
+      <text x="22" y="100" font-size="56" font-weight="700" fill="#5b3fd9">D</text>
+      <line x1="22" y1="128" x2="158" y2="128" stroke="#5b3fd9" stroke-width="1" opacity="0.4"/>
+      <rect x="22" y="146" width="100" height="10" rx="5" fill="#5b3fd9" opacity="0.55"/>
+      <rect x="22" y="166" width="80" height="10" rx="5" fill="#5b3fd9" opacity="0.3"/>
+    </g>
+    <!-- More indicator -->
+    <g transform="translate(880 0)">
+      <rect x="0" y="0" width="180" height="200" rx="20" fill="none" stroke="#666" stroke-width="1" stroke-dasharray="6 6"/>
+      <text x="90" y="118" text-anchor="middle" font-size="56" font-weight="700" fill="#666">+ N</text>
+      <text x="90" y="148" text-anchor="middle" font-size="11" letter-spacing="2" fill="#666">SCALE</text>
+    </g>
+  </g>
+
+  <!-- Right column commentary -->
+  <g transform="translate(1140 220)" font-family="Inter, system-ui, sans-serif">
+    <text x="0" y="0" font-size="36" font-weight="600" fill="#ffffff" letter-spacing="-1">"The system</text>
+    <text x="0" y="50" font-size="36" font-weight="600" fill="#ffffff" letter-spacing="-1">had to fit</text>
+    <text x="0" y="100" font-size="36" font-weight="600" fill="#ffffff" letter-spacing="-1">variation —</text>
+    <text x="0" y="150" font-size="36" font-weight="600" fill="#FFD600" letter-spacing="-1">without forks."</text>
+
+    <line x1="0" y1="190" x2="60" y2="190" stroke="#FFD600" stroke-width="2"/>
+    <text x="0" y="220" font-size="13" fill="#666" letter-spacing="3" font-weight="600">SCALING PRINCIPLE</text>
+  </g>
+
+  <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#666" letter-spacing="2">
+    <text x="120" y="855">SALSA · ADERESO · 2023</text>
+    <text x="1480" y="855" text-anchor="end">03 / 03</text>
+  </g>
+</svg>

@@ -1,1 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><rect fill="#3a2b1f" width="1600" height="900"/><text x="50%" y="50%" fill="#d4a574" font-family="serif" font-size="60" text-anchor="middle" dominant-baseline="middle">adereso · 02</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="adereso-02-title">
+  <title id="adereso-02-title">Fallback states — Salsa</title>
+  <rect width="1600" height="900" fill="#0a0a0a"/>
+
+  <g font-family="Inter, system-ui, sans-serif" font-size="12" letter-spacing="3">
+    <rect x="120" y="78" width="280" height="36" rx="18" fill="#161616" stroke="#2a2a2a" stroke-width="1"/>
+    <text x="260" y="101" text-anchor="middle" fill="#FFD600" font-weight="600">02 · WHEN AI DOESN'T KNOW</text>
+  </g>
+
+  <text x="120" y="280" font-family="Inter, system-ui, sans-serif" font-size="200" font-weight="700" fill="#141414" letter-spacing="-8">02</text>
+
+  <g font-family="Inter, system-ui, sans-serif" font-weight="700" letter-spacing="-3">
+    <text x="120" y="380" font-size="120" fill="#ffffff">No sé.</text>
+    <text x="120" y="450" font-size="40" font-weight="500" fill="#ff6b35" font-style="italic" letter-spacing="-1">— is also a feature.</text>
+  </g>
+
+  <!-- Three states -->
+  <g transform="translate(120 540)" font-family="Inter, system-ui, sans-serif" font-size="15" letter-spacing="1">
+    <g>
+      <rect x="0" y="0" width="520" height="56" rx="28" fill="#0a0a0a" stroke="#00d97e" stroke-width="1.5"/>
+      <circle cx="32" cy="28" r="8" fill="#00d97e"/>
+      <text x="56" y="34" fill="#00d97e" font-weight="600" letter-spacing="2">CONFIDENT</text>
+      <text x="200" y="34" fill="#b0b0b0">→  recommends + closes</text>
+    </g>
+    <g transform="translate(0 72)">
+      <rect x="0" y="0" width="520" height="56" rx="28" fill="#0a0a0a" stroke="#FFD600" stroke-width="1.5"/>
+      <circle cx="32" cy="28" r="8" fill="#FFD600"/>
+      <text x="56" y="34" fill="#FFD600" font-weight="600" letter-spacing="2">PARTIAL</text>
+      <text x="200" y="34" fill="#b0b0b0">→  asks clarifying question</text>
+    </g>
+    <g transform="translate(0 144)">
+      <rect x="0" y="0" width="520" height="56" rx="28" fill="#0a0a0a" stroke="#ff6b35" stroke-width="1.5"/>
+      <circle cx="32" cy="28" r="8" fill="#ff6b35"/>
+      <text x="56" y="34" fill="#ff6b35" font-weight="600" letter-spacing="2">UNKNOWN</text>
+      <text x="200" y="34" fill="#b0b0b0">→  hands to human + logs gap</text>
+    </g>
+  </g>
+
+  <!-- Right column: confidence visualization (RETAIL queries) -->
+  <g transform="translate(880 220)" font-family="Inter, system-ui, sans-serif">
+    <text x="0" y="0" font-size="14" letter-spacing="3" fill="#666" font-weight="600">CONFIDENCE THRESHOLD</text>
+
+    <g transform="translate(0 36)">
+      <text x="0" y="20" font-size="13" fill="#b0b0b0" letter-spacing="0.5">"crema piel seca"</text>
+      <rect x="0" y="32" width="500" height="20" rx="10" fill="#161616"/>
+      <rect x="0" y="32" width="445" height="20" rx="10" fill="#00d97e"/>
+      <text x="520" y="48" font-size="14" fill="#00d97e" font-weight="600">0.91</text>
+    </g>
+
+    <g transform="translate(0 96)">
+      <text x="0" y="20" font-size="13" fill="#b0b0b0" letter-spacing="0.5">"envío express a Maipú"</text>
+      <rect x="0" y="32" width="500" height="20" rx="10" fill="#161616"/>
+      <rect x="0" y="32" width="290" height="20" rx="10" fill="#FFD600"/>
+      <text x="520" y="48" font-size="14" fill="#FFD600" font-weight="600">0.58</text>
+    </g>
+
+    <g transform="translate(0 156)">
+      <text x="0" y="20" font-size="13" fill="#b0b0b0" letter-spacing="0.5">"financiar en 24 cuotas?"</text>
+      <rect x="0" y="32" width="500" height="20" rx="10" fill="#161616"/>
+      <rect x="0" y="32" width="110" height="20" rx="10" fill="#ff6b35"/>
+      <text x="520" y="48" font-size="14" fill="#ff6b35" font-weight="600">0.22</text>
+    </g>
+
+    <line x1="225" y1="20" x2="225" y2="200" stroke="#5b3fd9" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="232" y="220" font-size="12" fill="#5b3fd9" letter-spacing="2" font-weight="600">THRESHOLD = 0.45</text>
+    <text x="232" y="238" font-size="11" fill="#666" letter-spacing="1">below → human handoff</text>
+  </g>
+
+  <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#666" letter-spacing="2">
+    <text x="120" y="855">SALSA · ADERESO · 2023</text>
+    <text x="1480" y="855" text-anchor="end">02 / 03</text>
+  </g>
+</svg>
