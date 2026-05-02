@@ -315,11 +315,13 @@ const stats = locale === "es"
   }
 
   @media (max-width: 880px) {
-    .hero-grid { grid-template-columns: 1fr; gap: var(--sp-8); }
-    .hero-photo { max-width: 320px; justify-self: start; order: -1; }
+    .hero { padding: var(--sp-8) var(--sp-6) var(--sp-12); }
+    .hero-grid { grid-template-columns: 1fr; gap: var(--sp-6); }
+    .hero-photo { max-width: 360px; justify-self: center; order: -1; width: 100%; }
     .vertical-label { display: none; }
-    .watermark { font-size: 24vw; }
-    .greeting { font-size: clamp(56px, 18vw, 120px); }
+    .watermark { display: none; }
+    .greeting { font-size: clamp(56px, 16vw, 120px); }
+    .stats { justify-content: flex-start; }
   }
 
   @media (prefers-reduced-motion: reduce) {
